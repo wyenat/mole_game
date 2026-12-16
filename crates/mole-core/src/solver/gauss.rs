@@ -31,11 +31,10 @@ impl AugmentedMatrix {
     pub fn eliminate(&mut self) -> Elimination {
         let n = self.n;
         let mut pivot_col_for_row = vec![None; n];
-        let mut pivot_row_for_col = vec![None; n];
         let mut rank = 0usize;
         let mut row = 0usize;
 
-        for (col, slot) in pivot_row_for_col.iter_mut().enumerate().take(n) {
+        for col in 0..n {
             let mut pivot = None;
             for (r, bits) in self.rows.iter().enumerate().take(n).skip(row) {
                 if bits.get(col) {
@@ -54,7 +53,6 @@ impl AugmentedMatrix {
                 }
             }
             pivot_col_for_row[row] = Some(col);
-            *slot = Some(row);
             rank += 1;
             row += 1;
             if row == n {
@@ -68,7 +66,6 @@ impl AugmentedMatrix {
                 return Elimination {
                     consistent: false,
                     pivot_col_for_row,
-                    pivot_row_for_col,
                 };
             }
         }
@@ -76,7 +73,6 @@ impl AugmentedMatrix {
         Elimination {
             consistent: true,
             pivot_col_for_row,
-            pivot_row_for_col,
         }
     }
 
@@ -100,5 +96,4 @@ impl AugmentedMatrix {
 pub struct Elimination {
     pub consistent: bool,
     pub pivot_col_for_row: Vec<Option<usize>>,
-    pub pivot_row_for_col: Vec<Option<usize>>,
 }
