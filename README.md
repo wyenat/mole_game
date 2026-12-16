@@ -35,6 +35,14 @@ cargo test
 cargo bench
 ```
 
+GUI:
+
+```bash
+cargo run --release --package mole-gui
+```
+
+Launch from the repository root so the default `maps/map_4x4.map` import path resolves.
+
 CLI examples:
 
 ```bash
@@ -44,6 +52,19 @@ CLI examples:
 ./target/release/mole-cli autoplay --map /tmp/board.map
 ./target/release/mole-cli generate --n 10 --presses 15 --seed 42 --out /tmp/board.map
 ```
+
+## GUI
+
+The `mole-gui` crate provides an egui application with:
+
+- N x N grid with mole/grass state
+- New map, import, export, random moles
+- Quick edit mode, undo, redo, and a scrolling action log
+- Solve, hint, and autoplay using the Rust AI
+- Background solving so large boards do not freeze the UI
+
+Solve, hint, and autoplay share the selected solver mode (`Auto`, `Fast`, or `Optimal`).
+The Python state-tree generation is not ported; the GF(2) solver supersedes it.
 
 ## Solver
 
@@ -78,7 +99,9 @@ The second line contains zero-based row-major mole indices.
 
 - `crates/mole-core` — board, bitset, map IO, history, GF(2) solver, AI policy
 - `crates/mole-cli` — clap CLI
+- `crates/mole-gui` — egui/eframe GUI
 
 ## Current scope
 
-Core + CLI are implemented. GUI parity is tracked separately and is not yet implemented.
+Core, CLI, and GUI are implemented on `rust-opencode-poc`. The Python state-tree
+visualization is intentionally replaced by the faster GF(2) solver and solution display.
