@@ -31,10 +31,11 @@ impl AugmentedMatrix {
     pub fn eliminate(&mut self) -> Elimination {
         let n = self.n;
         let mut pivot_col_for_row = vec![None; n];
+        let mut pivot_row_for_col = vec![None; n];
         let mut rank = 0usize;
         let mut row = 0usize;
 
-        for col in 0..n {
+        for (col, slot) in pivot_row_for_col.iter_mut().enumerate().take(n) {
             let mut pivot = None;
             for (r, bits) in self.rows.iter().enumerate().take(n).skip(row) {
                 if bits.get(col) {
@@ -53,6 +54,7 @@ impl AugmentedMatrix {
                 }
             }
             pivot_col_for_row[row] = Some(col);
+            *slot = Some(row);
             rank += 1;
             row += 1;
             if row == n {
@@ -66,6 +68,7 @@ impl AugmentedMatrix {
                 return Elimination {
                     consistent: false,
                     pivot_col_for_row,
+                    pivot_row_for_col,
                 };
             }
         }
@@ -73,6 +76,7 @@ impl AugmentedMatrix {
         Elimination {
             consistent: true,
             pivot_col_for_row,
+            pivot_row_for_col,
         }
     }
 
@@ -90,10 +94,32 @@ impl AugmentedMatrix {
         }
         Some(x)
     }
+
+    pub fn nullspace_basis(&self, elim: &Elimination) -> Vec<BitSet> {
+        let n = self.n;
+        let mut basis = Vec::new();
+        for (free, pivot) in elim.pivot_row_for_col.iter().enumerate().take(n) {
+            if pivot.is_some() {
+                continue;
+            }
+            let mut v = BitSet::new(n);
+            v.set(free, true);
+            for (row, &pivot_col) in elim.pivot_col_for_row.iter().enumerate() {
+                if let Some(pivot_col) = pivot_col {
+                    if self.rows[row].get(free) {
+                        v.set(pivot_col, true);
+                    }
+                }
+            }
+            basis.push(v);
+        }
+        basis
+    }
 }
 
 #[derive(Clone, Debug)]
 pub struct Elimination {
     pub consistent: bool,
     pub pivot_col_for_row: Vec<Option<usize>>,
+    pub pivot_row_for_col: Vec<Option<usize>>,
 }
