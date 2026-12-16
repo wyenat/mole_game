@@ -1,0 +1,13 @@
+[package]
+name = "mole-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion = "0.5"
+proptest.workspace = true
+rand.workspace = true
