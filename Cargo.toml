@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/mole-core"]
+members = ["crates/mole-core", "crates/mole-cli"]
 
 [workspace.package]
 version = "0.1.0"
@@ -8,6 +8,8 @@ edition = "2021"
 license = "MIT"
 
 [workspace.dependencies]
+mole-core = { path = "crates/mole-core" }
+clap = { version = "4.5", features = ["derive"] }
 thiserror = "2"
 proptest = "1"
 rand = "0.8"
