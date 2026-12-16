@@ -1,0 +1,10 @@
+[package]
+name = "mole-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mole-core.workspace = true
+clap.workspace = true
+rand.workspace = true

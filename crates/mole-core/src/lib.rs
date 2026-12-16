@@ -1,3 +1,4 @@
+pub mod ai;
 pub mod bitset;
 pub mod board;
 pub mod history;
